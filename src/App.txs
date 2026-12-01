@@ -1,1 +1,35 @@
+import { useState } from 'react'
 
+export default function App() {
+  const [balance, setBalance] = useState(250000)
+  const [amount, setAmount] = useState('')
+
+  const sendMoney = () => {
+    if (!amount) return
+    setBalance(balance - Number(amount))
+    setAmount('')
+    alert('Sent ₦' + amount + ' successfully!')
+  }
+
+  return (
+    <div style={{ maxWidth: 400, margin: '40px auto', fontFamily: 'sans-serif', padding: 20 }}>
+      <h1>💰 Remit Wallet</h1>
+      <div style={{ background: '#111', color: '#fff', padding: 20, borderRadius: 12 }}>
+        <p>Total Balance</p>
+        <h2>₦{balance.toLocaleString()}</h2>
+      </div>
+      <input
+        style={{ width: '100%', padding: 12, marginTop: 20, borderRadius: 8 }}
+        placeholder="Enter amount"
+        value={amount}
+        onChange={(e) => setAmount(e.target.value)}
+      />
+      <button
+        onClick={sendMoney}
+        style={{ width: '100%', padding: 14, marginTop: 12, background: '#16a34a', color: '#fff', border: 'none', borderRadius: 8 }}
+      >
+        Send Money
+      </button>
+    </div>
+  )
+}
